@@ -108,7 +108,7 @@ create_symlink "$DOTFILES_DIR/git/gitconfig" "$HOME/.gitconfig"
 # Symlink config directories
 create_symlink "$DOTFILES_DIR/starship/starship.toml" "$HOME/.config/starship.toml"
 create_symlink "$DOTFILES_DIR/zed" "$HOME/.config/zed"
-create_symlink "$DOTFILES_DIR/ghostty" "$HOME/.config/ghostty"
+create_symlink "$DOTFILES_DIR/rex" "$HOME/.config/rex"
 create_symlink "$DOTFILES_DIR/helix" "$HOME/.config/helix"
 
 mkdir -p "$HOME/.config/raycast"

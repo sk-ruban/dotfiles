@@ -18,11 +18,11 @@ brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 
 cask "cleanshot"
-cask "ghostty"
 cask "github"
 cask "notchi"
 cask "raycast"
 cask "rectangle"
+cask "rex-app"
 cask "t3-code"
 cask "zed"
 
