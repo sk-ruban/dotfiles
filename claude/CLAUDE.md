@@ -30,3 +30,4 @@
 - Commit messages follow Conventional Commits, with breaking-change notes in the body.
 - Don't mention AI tools or add AI co-author trailers in commits or PRs.
 - Open PRs assigned to me: `gh pr create --assignee @me`.
+- Merge PRs so the local and remote branches are deleted: in Greptile repos (`greptileai` GitHub org) with `gh pr merge --squash --delete-branch`, in my personal projects with `gh pr merge --rebase --delete-branch`.
