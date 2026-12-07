@@ -49,4 +49,7 @@ source "$BASE_DIR/keyboard-preferences.sh"
 echo "Running rectangle preferences..."
 source "$BASE_DIR/rectangle-preferences.sh"
 
+echo "Running rex preferences..."
+source "$BASE_DIR/rex-preferences.sh"
+
 echo "All preference scripts have been executed."

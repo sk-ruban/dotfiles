@@ -23,9 +23,10 @@ starship/    starship.toml
 homebrew/    Brewfile
 nvim/        init.lua, lua/plugins/*   (kept for reference, not installed)
 helix/       config.toml
-ghostty/     config
+ghostty/     config             (kept for reference, not installed)
+rex/         init.lua           (app settings: mac/rex-preferences.sh)
 zed/         settings.json, themes/
-wezterm/     wezterm.lua        (kept for reference, using ghostty)
+wezterm/     wezterm.lua        (kept for reference, not installed)
 claude/      CLAUDE.md, commands/, rules/, cship*.toml
 raycast/     scripts/           Raycast script commands
 codex/       AGENTS.md          symlink to claude/CLAUDE.md
@@ -38,7 +39,7 @@ mac/         system preference scripts, run manually
 
 - **Statusline** — `~/.claude/settings.json` isn't tracked. `install.sh` prints the `statusLine` block to paste if it isn't already configured.
 - **Raycast script commands** — In Raycast Settings → Extensions → Script Commands, add `~/.config/raycast/scripts` as a directory once.
-- **System preferences** — the scripts in `mac/` use `defaults write` to change Dock, Finder, keyboard and Rectangle settings. Run them individually.
+- **System preferences** — the scripts in `mac/` use `defaults write` to change Dock, Finder, keyboard, Rectangle and Rex settings. Run them individually.
 
 ## Requirements
 
