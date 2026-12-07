@@ -24,6 +24,7 @@ cask "raycast"
 cask "rectangle"
 cask "rex-app"
 cask "t3-code"
+cask "thunderbird"
 cask "zed"
 
 cask "font-jetbrains-mono-nerd-font"
