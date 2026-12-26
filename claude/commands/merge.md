@@ -11,6 +11,9 @@ Merge it once both are true for the latest commit:
 - All CI checks are green
 - Greptile's confidence score is 5/5 (ignore scores from older commits)
 
+If the repo has no CI or Greptile doesn't review it, go by the checks and reviews it does have, and tell me which were missing.
+A review that just hasn't started yet doesn't count as missing.
+
 If they're still running, watch the PR and merge when they pass.
 
 If CI fails or Greptile scores below 5/5, fix it, push and wait again.
