@@ -32,6 +32,9 @@ fi
 
 source $ZSH/oh-my-zsh.sh
 
+# Pass unmatched wildcards through, as bash does. Coding agents write bash-style commands.
+setopt NO_NOMATCH
+
 alias vim="nvim"
 alias py="python3"
 alias ls="eza --group-directories-first"
@@ -60,3 +63,6 @@ if [ -n "$brew_prefix" ]; then
     done
 fi
 unset brew_prefix plugin f
+
+# Untracked machine-local overrides
+if [ -f "$HOME/.zshrc.local" ]; then source "$HOME/.zshrc.local"; fi
