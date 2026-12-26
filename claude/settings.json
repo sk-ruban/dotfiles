@@ -1,0 +1,31 @@
+{
+  "autoCompactWindow": 1000000,
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "permissions": {
+    "defaultMode": "auto"
+  },
+  "switchModelsOnFlag": false,
+  "theme": "dark",
+  "statusLine": {
+    "type": "command",
+    "command": "STARSHIP_CONFIG=$HOME/.claude/cship-starship.toml $HOME/.local/bin/cship --config $HOME/.claude/cship.toml | sed -E 's/ \\([0-9]+[KM] context\\)//'"
+  },
+  "enabledPlugins": {
+    "swift-lsp@claude-plugins-official": true,
+    "typescript-lsp@claude-plugins-official": true
+  },
+  "skillOverrides": {
+    "anthropic-skills:docx": "off",
+    "anthropic-skills:google-workspace": "off",
+    "anthropic-skills:import-memory": "off",
+    "anthropic-skills:morning": "off",
+    "anthropic-skills:pdf": "off",
+    "anthropic-skills:pptx": "off",
+    "anthropic-skills:skill-creator": "off",
+    "anthropic-skills:xlsx": "off",
+    "keybindings-help": "off"
+  }
+}
