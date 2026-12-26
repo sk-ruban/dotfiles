@@ -1,0 +1,20 @@
+---
+description: Merge the PR once CI is green and Greptile gives it 5/5
+argument-hint: "[PR number or URL]"
+disable-model-invocation: true
+---
+
+I've reviewed the PR and approve merging it: $ARGUMENTS
+If no PR is given, use the one from this conversation, or else the current branch's.
+
+Merge it once both are true for the latest commit:
+- All CI checks are green
+- Greptile's confidence score is 5/5 (ignore scores from older commits)
+
+If they're still running, watch the PR and merge when they pass.
+
+If CI fails or Greptile scores below 5/5, fix it, push and wait again.
+Stop and check with me first if a fix would change behaviour I already reviewed.
+
+Merge and clean up following the Git rules in my CLAUDE.md.
+Then tell me what you fixed along the way, if anything.
