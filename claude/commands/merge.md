@@ -14,6 +14,7 @@ Merge it once both are true for the latest commit:
 If they're still running, watch the PR and merge when they pass.
 
 If CI fails or Greptile scores below 5/5, fix it, push and wait again.
+Running this command is my approval to commit and push those fixes to this PR.
 Stop and check with me first if a fix would change behaviour I already reviewed.
 
 Merge and clean up following the Git rules in my CLAUDE.md.
