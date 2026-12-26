@@ -121,6 +121,18 @@ create_symlink "$DOTFILES_DIR/claude/rules" "$HOME/.claude/rules"
 create_symlink "$DOTFILES_DIR/claude/cship.toml" "$HOME/.claude/cship.toml"
 create_symlink "$DOTFILES_DIR/claude/cship-starship.toml" "$HOME/.claude/cship-starship.toml"
 
+# Merged, not symlinked: the live file also holds credentials and app-managed hooks
+claude_settings="$HOME/.claude/settings.json"
+if [ ! -s "$claude_settings" ]; then
+    (umask 077 && echo '{}' > "$claude_settings")
+fi
+if merged_settings="$(jq -s '.[0] * .[1]' "$claude_settings" "$DOTFILES_DIR/claude/settings.json")"; then
+    printf '%s\n' "$merged_settings" > "$claude_settings"
+    print_success "Merged Claude settings into $claude_settings"
+else
+    print_warning "Could not merge Claude settings. Check that $claude_settings is valid JSON."
+fi
+
 mkdir -p "$HOME/.codex"
 create_symlink "$DOTFILES_DIR/codex/AGENTS.md" "$HOME/.codex/AGENTS.md"
 
@@ -137,6 +149,18 @@ if ! command -v claude &> /dev/null && [ ! -x "$HOME/.local/bin/claude" ]; then
     rm -f "$claude_installer"
 else
     print_success "Claude Code already installed"
+fi
+
+# Install Claude Code plugins and the TypeScript language server.
+# TypeScript 7 has no tsserver, which typescript-language-server needs, so stay on 6.
+print_status "Installing Claude Code plugins..."
+if PATH="$HOME/.local/bin:$PATH" claude plugin marketplace add anthropics/claude-plugins-official \
+    && PATH="$HOME/.local/bin:$PATH" claude plugin install swift-lsp@claude-plugins-official \
+    && PATH="$HOME/.local/bin:$PATH" claude plugin install typescript-lsp@claude-plugins-official \
+    && npm install -g --ignore-scripts typescript-language-server typescript@6; then
+    print_success "Claude Code plugins installed"
+else
+    print_warning "Claude Code plugin setup failed. Re-run install.sh to retry."
 fi
 
 # Install cship (Claude Code statusline renderer)
@@ -162,8 +186,3 @@ fi
 
 print_success "Dotfiles installation complete!"
 print_status "Please restart your terminal or run 'source ~/.zshrc' to load the new configuration"
-
-if ! grep -q "cship" "$HOME/.claude/settings.json" 2>/dev/null; then
-    print_warning "Statusline not wired up. Add to ~/.claude/settings.json (not tracked by this repo):"
-    echo '  "statusLine": { "type": "command", "command": "STARSHIP_CONFIG=$HOME/.claude/cship-starship.toml $HOME/.local/bin/cship --config $HOME/.claude/cship.toml | sed -E '"'"'s/ \\([0-9]+[KM] context\\)//'"'"'" }'
-fi
