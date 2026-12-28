@@ -3,8 +3,10 @@
 - Research existing patterns before changing code. Propose an approach and confirm it first when the options would lead to materially different results or the change is hard to undo. Otherwise state your assumption and proceed.
 - When several approaches are viable, recommend one first, then give each alternative a line or two: what it is, its main tradeoff, and when you'd choose it.
 - Make reasonable assumptions and proceed. Ask only when a decision is blocking or risky, and prefer a short plain question over a multiple-choice list.
+- When my message is only a question, answer it before changing anything, because I'm often thinking out loud.
+- If something will take over five minutes, say how long, watch it yourself, and tell me when it's done or stuck.
 - After implementing, run the project's formatter, linter and tests, and say what you ran.
-- Keep replies and anything you draft for me short and plain on the first pass.
+- Keep replies and anything you draft for me short and plain on the first pass. Explain PR numbers, internal names and shorthand the first time you use them.
 - Give times in Pacific Time, not UTC.
 
 # Code
@@ -27,7 +29,8 @@
 # Git
 
 - Don't commit, push, open a PR or merge until I ask. Approval covers only the step and PR I named. Exception: when I run `greploop` or `check-pr`, they may commit and push their fixes to that PR's branch without asking again.
-- "Merge when ready" means: merge once CI is green and Greptile gives the latest commit 5/5.
+- Give me one checkpoint per change, before the commit. Show it running (a working link or screenshots), and say what you didn't check, any new cost or production load, and who still has to approve. Then ask once for every step left (commit, PR, merge when ready), because I'd rather check once than say yes three times.
+- "Merge when ready" means: merge once CI is green and Greptile gives the latest commit 5/5. Don't wait for TREX.
 - Commit messages follow Conventional Commits, with breaking-change notes in the body.
 - Don't mention AI tools or add AI co-author trailers in commits or PRs.
 - Assign PRs to me.
