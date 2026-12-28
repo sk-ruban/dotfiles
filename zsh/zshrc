@@ -37,10 +37,19 @@ setopt NO_NOMATCH
 
 alias vim="nvim"
 alias py="python3"
-alias ls="eza --group-directories-first"
 alias ll="eza -lh --git --group-directories-first"
 alias lt="eza --tree --level=2 --git-ignore"
 alias bu="brew update && brew upgrade && brew cleanup"
+
+# eza reads file names from stdin when it isn't a terminal, so a bare `ls` hangs or prints nothing for coding agents.
+unalias ls 2> /dev/null
+function ls() {
+    if [ -t 0 ]; then
+        eza --group-directories-first "$@"
+    else
+        command ls "$@"
+    fi
+}
 
 function y() {
     local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
