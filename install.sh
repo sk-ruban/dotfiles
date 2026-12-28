@@ -42,7 +42,16 @@ fi
 # Install Homebrew if not present
 if ! command -v brew &> /dev/null; then
     print_status "Installing Homebrew..."
-    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+    # Download first so a curl failure is not masked by an empty bash succeeding
+    brew_installer="$(mktemp)"
+    # Fatal, unlike the installs below: the apps and command-line tools all come from Homebrew
+    if ! curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh -o "$brew_installer" \
+        || ! /bin/bash "$brew_installer"; then
+        rm -f "$brew_installer"
+        print_error "Homebrew install failed. Check the output above, then re-run install.sh."
+        exit 1
+    fi
+    rm -f "$brew_installer"
 
     # Add Homebrew to PATH for M1/M2 Macs
     if [[ $(uname -m) == "arm64" ]]; then
@@ -66,8 +75,11 @@ fi
 # Install Python via uv
 if command -v uv &> /dev/null; then
     print_status "Installing Python via uv..."
-    uv python install --default
-    print_success "Python installed"
+    if uv python install --default; then
+        print_success "Python installed"
+    else
+        print_warning "Python install failed. Re-run install.sh to retry."
+    fi
 else
     print_warning "uv not found, skipping Python install"
 fi
@@ -75,8 +87,15 @@ fi
 # Install Oh My Zsh if not present
 if [ ! -d "$HOME/.oh-my-zsh" ]; then
     print_status "Installing Oh My Zsh..."
-    sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended --keep-zshrc
-    print_success "Oh My Zsh installed"
+    # Download first so a curl failure is not masked by an empty sh succeeding
+    omz_installer="$(mktemp)"
+    if curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh -o "$omz_installer" \
+        && sh "$omz_installer" --unattended --keep-zshrc; then
+        print_success "Oh My Zsh installed"
+    else
+        print_warning "Oh My Zsh install failed. Re-run install.sh to retry."
+    fi
+    rm -f "$omz_installer"
 else
     print_success "Oh My Zsh already installed"
 fi
