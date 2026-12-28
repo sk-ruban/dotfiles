@@ -14,7 +14,7 @@ Merge it once both are true for the latest commit:
 If the repo has no CI or Greptile doesn't review it, go by the checks and reviews it does have, and tell me which were missing.
 A review that just hasn't started yet doesn't count as missing.
 
-If they're still running, watch the PR and merge when they pass.
+If they're still running, watch the PR and merge when they pass. Don't wait for TREX.
 
 If CI fails or Greptile scores below 5/5, fix it, push and wait again.
 Running this command is my approval to commit and push those fixes to this PR.
