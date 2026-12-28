@@ -23,12 +23,12 @@ defaults write com.superlogical.rex Workspace.windowTransparencyPercent -int 10
 defaults write com.superlogical.rex Workspace.windowBlurPercent -int 120
 echo -e "\tTransparency and blur set! \n"
 
-# Rex > Settings > Layout: sidebar on the right, horizontal tabs along the bottom
+# Rex > Settings > Layout: sidebar on the right, horizontal tabs along the top
 echo "Setting layout..."
 defaults write com.superlogical.rex Workspace.sidebarPosition -string "right"
 defaults write com.superlogical.rex Workspace.sidebarCollapsed -bool false
 defaults write com.superlogical.rex Workspace.tabStyle -string "horizontal"
-defaults write com.superlogical.rex Workspace.tabBarEdge -string "bottom"
+defaults write com.superlogical.rex Workspace.tabBarEdge -string "top"
 defaults write com.superlogical.rex Workspace.tabIconTintMode -string "off"
 defaults write com.superlogical.rex Workspace.activityGrouping -string "priority"
 echo -e "\tLayout set! \n"
