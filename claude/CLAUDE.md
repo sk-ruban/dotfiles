@@ -1,6 +1,6 @@
 # Working style
 
-- Research existing patterns before changing code. For non-trivial work, propose an approach and confirm it before implementing; small fixes don't need a plan.
+- Research existing patterns before changing code. Propose an approach and confirm it first when the options would lead to materially different results or the change is hard to undo. Otherwise state your assumption and proceed.
 - When several approaches are viable, recommend one first, then give each alternative a line or two: what it is, its main tradeoff, and when you'd choose it.
 - Make reasonable assumptions and proceed. Ask only when a decision is blocking or risky, and prefer a short plain question over a multiple-choice list.
 - After implementing, run the project's formatter, linter and tests, and say what you ran.
@@ -26,7 +26,7 @@
 
 # Git
 
-- Don't commit, push, open a PR or merge until I ask. Approval covers only the step and PR I named.
+- Don't commit, push, open a PR or merge until I ask. Approval covers only the step and PR I named. Exception: when I run `greploop` or `check-pr`, they may commit and push their fixes to that PR's branch without asking again.
 - "Merge when ready" means: merge once CI is green and Greptile gives the latest commit 5/5.
 - Commit messages follow Conventional Commits, with breaking-change notes in the body.
 - Don't mention AI tools or add AI co-author trailers in commits or PRs.

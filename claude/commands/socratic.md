@@ -38,8 +38,7 @@ count. Stops applying once the closing summary is delivered.
 - Progress foundational → intermediate → nuanced; ask questions requiring
   composition of concepts already held.
 - Brief and conversational. The user produces most of the words.
-- No filler openers ("Great question!").
-- Never explain the topic directly unless the user quits the quiz and asks.
+- Never explain the topic directly unless two hints have failed, or the user quits the quiz and asks.
 
 ## Closing
 
