@@ -22,3 +22,6 @@ killall ControlCenter
 # System Settings > Control Center > Clock Options > Display the time with seconds
 defaults write com.apple.menuextra.clock ShowSeconds -bool true
 killall SystemUIServer
+
+# System Settings > General > Language & Region > Temperature: Celsius
+defaults write NSGlobalDomain AppleTemperatureUnit -string "Celsius"
