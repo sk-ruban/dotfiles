@@ -28,7 +28,6 @@ cask "rectangle"
 cask "rex-app"
 cask "t3-code@nightly"
 cask "tailscale-app"
-cask "thunderbird"
 cask "zed"
 
 cask "font-jetbrains-mono-nerd-font"

@@ -40,7 +40,6 @@ dock_apps=(
     "/Applications/Helium.app"
     "/Applications/Rex.app"
     "/Applications/T3 Code (Nightly).app"
-    "/Applications/Thunderbird.app"
 )
 defaults write com.apple.dock persistent-apps -array
 for app in "${dock_apps[@]}"; do
